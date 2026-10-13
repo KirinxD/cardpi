@@ -8,6 +8,7 @@ interface AdminUser {
   name: string;
   email: string;
   role: "USER" | "ADMIN";
+  active: boolean;
   _count?: { decks: number };
 }
 
@@ -22,6 +23,31 @@ export default function AdminUsersTable({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // PATCH genérico: role | active | password.
+  const patch = async (user: AdminUser, payload: Record<string, unknown>) => {
+    setBusyId(user.id);
+    setError(null);
+    try {
+      const res = await fetch(`/api/users/${user.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        router.refresh();
+        return true;
+      }
+      const body = await res.json().catch(() => null);
+      setError(body?.error || "Error al actualizar el usuario");
+      return false;
+    } catch {
+      setError("Error de conexión");
+      return false;
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   const toggleRole = async (user: AdminUser) => {
     const next = user.role === "ADMIN" ? "USER" : "ADMIN";
     if (
@@ -30,25 +56,35 @@ export default function AdminUsersTable({
     ) {
       return;
     }
+    await patch(user, { role: next });
+  };
 
-    setBusyId(user.id);
-    setError(null);
-    try {
-      const res = await fetch(`/api/users/${user.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role: next }),
-      });
-      if (res.ok) {
-        router.refresh();
-      } else {
-        const body = await res.json().catch(() => null);
-        setError(body?.error || "Error al cambiar el rol");
+  const toggleActive = async (user: AdminUser) => {
+    if (user.active) {
+      if (
+        !confirm(
+          `¿Dar de baja a ${user.name}? No podrá iniciar sesión y se cerrará su sesión actual.`
+        )
+      ) {
+        return;
       }
-    } catch {
-      setError("Error de conexión");
-    } finally {
-      setBusyId(null);
+    } else if (!confirm(`¿Reactivar la cuenta de ${user.name}?`)) {
+      return;
+    }
+    await patch(user, { active: !user.active });
+  };
+
+  const changePassword = async (user: AdminUser) => {
+    const pw = prompt(
+      `Nueva contraseña para ${user.name} (mínimo 6 caracteres):`
+    );
+    if (pw === null) return;
+    if (pw.length < 6) {
+      setError("La contraseña debe tener al menos 6 caracteres");
+      return;
+    }
+    if (await patch(user, { password: pw })) {
+      alert(`Contraseña de ${user.name} actualizada`);
     }
   };
 
@@ -68,16 +104,24 @@ export default function AdminUsersTable({
               <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left">EMAIL</th>
               <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left w-20">MAZOS</th>
               <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left w-24">ROL</th>
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left w-40">ACCIONES</th>
+              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left w-72">ACCIONES</th>
             </tr>
           </thead>
           <tbody>
             {users.map((user) => (
-              <tr key={user.id} className="border-b border-crt-border/50">
+              <tr
+                key={user.id}
+                className={`border-b border-crt-border/50 ${user.active ? "" : "opacity-60"}`}
+              >
                 <td className="font-mono-pixel text-sm text-pixel-white py-2">
                   {user.name}
                   {user.id === currentUserId && (
                     <span className="text-digimon-green"> (tú)</span>
+                  )}
+                  {!user.active && (
+                    <span className="font-pixel text-xs text-digimon-orange ml-2 border border-digimon-orange px-1">
+                      BAJA
+                    </span>
                   )}
                 </td>
                 <td className="font-mono-pixel text-xs text-pixel-gray py-2">
@@ -98,18 +142,37 @@ export default function AdminUsersTable({
                   </span>
                 </td>
                 <td className="py-2">
-                  {user.id !== currentUserId && (
+                  <div className="flex flex-wrap gap-2">
+                    {user.id !== currentUserId && (
+                      <>
+                        <button
+                          onClick={() => toggleRole(user)}
+                          disabled={busyId === user.id}
+                          className="pixel-button-secondary text-xs"
+                        >
+                          {user.role === "ADMIN" ? "QUITAR ADMIN" : "HACER ADMIN"}
+                        </button>
+                        <button
+                          onClick={() => toggleActive(user)}
+                          disabled={busyId === user.id}
+                          className="pixel-button-secondary text-xs"
+                        >
+                          {user.active ? "BAJA" : "ALTA"}
+                        </button>
+                      </>
+                    )}
                     <button
-                      onClick={() => toggleRole(user)}
+                      onClick={() => changePassword(user)}
                       disabled={busyId === user.id}
                       className="pixel-button-secondary text-xs"
                     >
-                      {busyId === user.id
-                        ? "GUARDANDO..."
-                        : user.role === "ADMIN"
-                          ? "QUITAR ADMIN"
-                          : "HACER ADMIN"}
+                      PASSWORD
                     </button>
+                  </div>
+                  {busyId === user.id && (
+                    <span className="font-mono-pixel text-xs text-pixel-gray block mt-1">
+                      GUARDANDO...
+                    </span>
                   )}
                 </td>
               </tr>

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import DeleteTournamentButton from "@/components/delete-tournament-button";
 
 const POINTS = [10, 7, 5, 3, 1, 1, 1, 1];
 
@@ -68,6 +69,10 @@ export default async function TournamentDetailPage({
               <Link href={`/tournaments/new`} className="pixel-button-secondary">
                 NUEVO TORNEO
               </Link>
+              <DeleteTournamentButton
+                tournamentId={tournament.id}
+                tournamentName={tournament.name}
+              />
             </>
           )}
         </div>

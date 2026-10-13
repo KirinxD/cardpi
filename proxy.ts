@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import { NextResponse } from "next/server";
 import { authConfig } from "@/lib/auth.config";
+import { roleOf } from "@/lib/roles";
 
 /**
  * Proxy (antes "middleware" en Next < 16): se ejecuta antes de cada request.
@@ -36,6 +37,14 @@ export default auth((req) => {
     return NextResponse.redirect(
       new URL(`/auth/signin?callbackUrl=${path}`, req.nextUrl)
     );
+  }
+
+  // /admin: solo administradores. Comprobación en el borde con el rol del JWT
+  // (sin BD): la redirección es un 307 real ANTES de renderizar. El rol y el
+  // estado de la cuenta se vuelven a comprobar con la sesión fresca en el
+  // layout y en la propia página (lib/auth.ts), que es la fuente de verdad.
+  if (path.startsWith("/admin") && roleOf(req.auth) !== "ADMIN") {
+    return NextResponse.redirect(new URL("/", req.nextUrl));
   }
 
   return NextResponse.next();

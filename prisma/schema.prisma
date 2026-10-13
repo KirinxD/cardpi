@@ -18,6 +18,9 @@ model User {
   name                 String
   passwordHash         String
   role                 Role      @default(USER)
+  // Baja lógica: false = no puede iniciar sesión y su sesión activa se
+  // invalida en la siguiente petición (ver lib/auth.ts).
+  active               Boolean   @default(true)
   decks                Deck[]
   tournamentResults    TournamentResult[]
   posts                Post[]

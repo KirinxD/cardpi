@@ -2,8 +2,8 @@
 //
 //   node scripts/set-admin.mjs <email> [USER|ADMIN]
 //
-// Por defecto promueve a ADMIN. Tras cambiar un rol hay que cerrar sesión
-// y volver a entrar: el rol viaja en el JWT.
+// Por defecto promueve a ADMIN. El rol surte efecto inmediato: lib/auth.ts
+// refresca el rol del JWT en cada petición.
 import { PrismaClient } from "@prisma/client";
 
 const [, , email, newRole = "ADMIN"] = process.argv;

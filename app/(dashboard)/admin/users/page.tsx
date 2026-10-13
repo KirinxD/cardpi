@@ -12,6 +12,7 @@ export default async function AdminUsersPage() {
       name: true,
       email: true,
       role: true,
+      active: true,
       _count: { select: { decks: true } },
     },
     orderBy: { name: "asc" },
@@ -22,8 +23,8 @@ export default async function AdminUsersPage() {
       <div>
         <h1 className="font-pixel text-3xl text-digimon-yellow">USUARIOS</h1>
         <p className="font-mono-pixel text-pixel-gray mt-1">
-          Da de alta usuarios o promueve/degrada administradores. El rol
-          surtirá efecto cuando el usuario cierre sesión y vuelva a entrar.
+          Da de alta usuarios, cambia su contraseña o da de baja cuentas. Los
+          cambios de rol y de baja surten efecto inmediato.
         </p>
       </div>
 

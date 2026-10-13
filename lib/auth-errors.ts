@@ -19,6 +19,8 @@ export function authErrorMessage(
         return "Este email ya está registrado";
       case "INVALID_SIGNUP_DATA":
         return "Datos no válidos: revisa el email y la contraseña";
+      case "ACCOUNT_DISABLED":
+        return "Usuario dado de baja. Contacta con un administrador";
     }
   }
 

@@ -1,5 +1,6 @@
 import NextAuth, { CredentialsSignin } from "next-auth";
 import type { User } from "next-auth";
+import type { NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import bcrypt from "bcryptjs";
@@ -34,9 +35,44 @@ class InvalidSignupData extends CredentialsSignin {
   code = "INVALID_SIGNUP_DATA";
 }
 
+class AccountDisabled extends CredentialsSignin {
+  code = "ACCOUNT_DISABLED";
+}
+
+/**
+ * `lib/auth.config.ts` (edge, segura para el proxy) trae los callbacks base.
+ * Aquí, en runtime Node, los ampliamos para que CADA petición compruebe en
+ * base de datos que el usuario siga activo y lea su rol fresco:
+ *  - baja de un usuario → `jwt` devuelve null → no hay sesión y se limpia la
+ *    cookie (la baja surte efecto sin esperar a que cierre sesión);
+ *  - cambio de rol → visible de inmediato, sin relogueo.
+ * Coste: una consulta indexada por petición autenticada.
+ */
+const nodeCallbacks = {
+  ...authConfig.callbacks,
+  async jwt({ token, user }) {
+    // Login nuevo: el token nace con id y rol del `authorize`.
+    if (user) {
+      token.id = user.id;
+      token.role = (user as { role?: string }).role;
+      return token;
+    }
+    if (typeof token.id === "string") {
+      const db = await prisma.user.findUnique({
+        where: { id: token.id },
+        select: { role: true, active: true },
+      });
+      if (!db?.active) return null;
+      token.role = db.role;
+    }
+    return token;
+  },
+} satisfies NextAuthConfig["callbacks"];
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
   adapter: PrismaAdapter(prisma),
+  callbacks: nodeCallbacks,
   providers: [
     Credentials({
       name: "credentials",
@@ -91,6 +127,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const user = await prisma.user.findUnique({ where: { email } });
         if (!user) {
           throw new InvalidCredentials();
+        }
+
+        if (!user.active) {
+          throw new AccountDisabled();
         }
 
         const valid = await bcrypt.compare(password, user.passwordHash);
