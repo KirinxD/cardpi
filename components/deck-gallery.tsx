@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
+import { Layers } from "lucide-react";
 import { isLevel2Card, type DeckCard } from "@/lib/deck-schema";
 
 /** Ancho del preview en px (la fuente mide 300×420: se muestra por debajo, sin estirar). */
@@ -121,8 +122,8 @@ export default function DeckGallery({ cards }: { cards: DeckCard[] }) {
                     className="w-full h-auto rounded border-2 border-crt-border group-hover:border-digimon-green transition-colors"
                   />
                 ) : (
-                  <div className="w-full aspect-[63/88] bg-crt-dark border-2 border-crt-border flex items-center justify-center text-2xl">
-                    🃏
+                  <div className="w-full aspect-[63/88] bg-crt-dark border-2 border-crt-border flex items-center justify-center">
+                    <Layers className="w-8 h-8 text-pixel-gray" />
                   </div>
                 )}
                 <span className="absolute top-0.5 right-0.5 font-pixel text-[10px] bg-crt-dark text-digimon-yellow border-2 border-digimon-yellow px-1">

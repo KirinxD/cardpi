@@ -2,11 +2,18 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { PenLine, Package, Sparkles } from "lucide-react";
 
 const TYPE_LABELS = {
-  EXPANSION: "📦 EXPANSIÓN",
-  PREDICTION: "🔮 PREDICCIÓN",
-  GENERAL: "📝 GENERAL",
+  EXPANSION: "EXPANSIÓN",
+  PREDICTION: "PREDICCIÓN",
+  GENERAL: "GENERAL",
+};
+
+const TYPE_ICONS = {
+  EXPANSION: Package,
+  PREDICTION: Sparkles,
+  GENERAL: PenLine,
 };
 
 const TYPE_COLORS = {
@@ -39,7 +46,7 @@ export default async function PostsPage() {
 
       {posts.length === 0 ? (
         <div className="pixel-card text-center py-16" style={{ borderColor: "#008f3a" }}>
-          <div className="text-6xl mb-4">📝</div>
+          <PenLine className="w-16 h-16 mb-4 text-digimon-green" />
           <h2 className="font-pixel text-xl text-digimon-green mb-2">SIN POSTS AÚN</h2>
           <p className="font-mono-pixel text-pixel-gray mb-6 max-w-md mx-auto">
             Escribe sobre nuevas expansiones, haz predicciones, comparte estrategias o lo que quieras.
@@ -59,7 +66,11 @@ export default async function PostsPage() {
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 mb-2">
-                    <span className={`font-pixel text-xs ${TYPE_COLORS[post.type]}`}>
+                    <span className={`font-pixel text-xs ${TYPE_COLORS[post.type]} inline-flex items-center gap-1.5`}>
+                      {(() => {
+                        const Icon = TYPE_ICONS[post.type];
+                        return <Icon className="w-3.5 h-3.5" />;
+                      })()}
                       {TYPE_LABELS[post.type]}
                     </span>
                     <span className="font-mono-pixel text-xs text-pixel-gray">

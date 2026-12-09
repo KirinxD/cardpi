@@ -4,6 +4,8 @@ import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { isAdmin } from "@/lib/roles";
+import { Users, RotateCw, Trophy, Star } from "lucide-react";
+import { useDialog } from "@/components/dialog-provider";
 
 interface User {
   id: string;
@@ -88,6 +90,7 @@ export default function TournamentBracketPage({
   // La página es de solo lectura para visitantes; la gestión es de admin.
   const { data: session } = useSession();
   const canManage = isAdmin(session);
+  const dialog = useDialog();
 
   const loadData = useCallback(async (): Promise<LoadedData> => {
     const [participantsRes, roundsRes, usersRes, decksRes, standingsRes] = await Promise.all([
@@ -153,35 +156,43 @@ export default function TournamentBracketPage({
         setNewParticipant({ userId: "", deckId: "" });
         fetchData();
       } else {
-        alert("Error al añadir participante");
+        const body = await res.json().catch(() => null);
+        await dialog.alert(body?.error || "Error al añadir participante", {
+          title: "ERROR",
+          danger: true,
+        });
       }
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     }
   };
 
   const removeParticipant = async (participantId: string) => {
-    if (!confirm("¿Desinscribir a este jugador?")) return;
+    const confirmed = await dialog.confirm("¿Desinscribir a este jugador?", {
+      title: "DESINSCRIBIR",
+      danger: true,
+      confirmLabel: "DESINSCRIBIR",
+    });
+    if (!confirmed) return;
     try {
       await fetch(`/api/tournaments/${tournamentId}/participants/${participantId}`, {
         method: "DELETE",
       });
       fetchData();
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     }
   };
 
   const generateRound = async (roundNumber: number) => {
     // Si hay rondas sin finalizar, avisamos: los emparejamientos usarán la
     // clasificación actual (aún incompleta).
-    if (
-      rounds.some((r) => r.status !== "COMPLETED") &&
-      !confirm(
+    if (rounds.some((r) => r.status !== "COMPLETED")) {
+      const confirmed = await dialog.confirm(
         "Hay rondas sin finalizar. Los emparejamientos usarán la clasificación actual. ¿Crear la ronda de todos modos?",
-      )
-    ) {
-      return;
+        { title: "RONDA NUEVA", confirmLabel: "CREAR" }
+      );
+      if (!confirmed) return;
     }
     try {
       // El servidor crea la ronda completa: empareja a todos los jugadores
@@ -199,10 +210,13 @@ export default function TournamentBracketPage({
         fetchData();
       } else {
         const body = await res.json().catch(() => null);
-        alert(body?.error || "Error al crear la ronda");
+        await dialog.alert(body?.error || "Error al crear la ronda", {
+          title: "ERROR",
+          danger: true,
+        });
       }
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     }
   };
 
@@ -218,10 +232,13 @@ export default function TournamentBracketPage({
         fetchData();
       } else {
         const body = await res.json().catch(() => null);
-        alert(body?.error || "Error al generar las parejas");
+        await dialog.alert(body?.error || "Error al generar las parejas", {
+          title: "ERROR",
+          danger: true,
+        });
       }
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     }
   };
 
@@ -251,7 +268,10 @@ export default function TournamentBracketPage({
       });
       if (!res.ok) {
         const body = await res.json().catch(() => null);
-        alert(body?.error || "Error al guardar el resultado");
+        await dialog.alert(body?.error || "Error al guardar el resultado", {
+          title: "ERROR",
+          danger: true,
+        });
         return;
       }
       setDrafts((prev) => {
@@ -261,7 +281,7 @@ export default function TournamentBracketPage({
       });
       await fetchData();
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     } finally {
       setSavingMatchId(null);
     }
@@ -278,10 +298,13 @@ export default function TournamentBracketPage({
         fetchData();
       } else {
         const body = await res.json().catch(() => null);
-        alert(body?.error || "Error al iniciar la ronda");
+        await dialog.alert(body?.error || "Error al iniciar la ronda", {
+          title: "ERROR",
+          danger: true,
+        });
       }
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     }
   };
 
@@ -296,14 +319,20 @@ export default function TournamentBracketPage({
         const body = await res.json().catch(() => null);
         fetchData();
         if (body?.classificationPublished) {
-          alert("Ronda finalizada. Se ha publicado la clasificación final del torneo.");
+          await dialog.alert(
+            "Ronda finalizada. Se ha publicado la clasificación final del torneo.",
+            { title: "CLASIFICACIÓN PUBLICADA" }
+          );
         }
       } else {
         const body = await res.json().catch(() => null);
-        alert(body?.error || "Error al finalizar la ronda");
+        await dialog.alert(body?.error || "Error al finalizar la ronda", {
+          title: "ERROR",
+          danger: true,
+        });
       }
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     }
   };
 
@@ -330,19 +359,20 @@ export default function TournamentBracketPage({
 
       <div className="flex gap-2 border-b-2 border-crt-border pb-2">
         {[
-          { id: "participants", label: "👥 INSCRIPCIONES" },
-          { id: "rounds", label: "🔄 RONDAS" },
-          { id: "bracket", label: "🏆 CLASIFICACIÓN" },
+          { id: "participants", label: "INSCRIPCIONES", icon: Users },
+          { id: "rounds", label: "RONDAS", icon: RotateCw },
+          { id: "bracket", label: "CLASIFICACIÓN", icon: Trophy },
         ].map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
-            className={`px-4 py-2 font-pixel text-xs transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2 font-pixel text-xs transition-colors ${
               activeTab === tab.id
                 ? "text-digimon-green border-b-2 border-digimon-green"
                 : "text-pixel-gray hover:text-digimon-green"
             }`}
           >
+            <tab.icon className="w-4 h-4" />
             {tab.label}
           </button>
         ))}
@@ -533,8 +563,9 @@ export default function TournamentBracketPage({
                               </div>
                               {!match.player2 ? (
                                 // Bye: no se juega ni se introduce resultado.
-                                <span className="font-pixel text-sm text-digimon-yellow px-3">
-                                  ⭐ BYE (3 PTS)
+                                <span className="font-pixel text-sm text-digimon-yellow px-3 inline-flex items-center gap-1.5">
+                                  <Star className="w-4 h-4" />
+                                  BYE (3 PTS)
                                 </span>
                               ) : canManage ? (
                                 <div className="flex items-center gap-2">
@@ -586,7 +617,10 @@ export default function TournamentBracketPage({
                               <span className="font-pixel text-xs text-pixel-gray">⏳ PENDIENTE</span>
                             )}
                             {match.status === "BYE" && (
-                              <span className="font-pixel text-xs text-digimon-yellow">⭐ BYE</span>
+                              <span className="font-pixel text-xs text-digimon-yellow inline-flex items-center gap-1">
+                                <Star className="w-3.5 h-3.5" />
+                                BYE
+                              </span>
                             )}
                             {canManage && match.player2 && (
                               <button

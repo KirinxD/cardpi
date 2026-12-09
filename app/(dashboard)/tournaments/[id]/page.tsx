@@ -6,6 +6,7 @@ import Link from "next/link";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import DeleteTournamentButton from "@/components/delete-tournament-button";
+import { Trophy, Calendar, Tag } from "lucide-react";
 
 const POINTS = [10, 7, 5, 3, 1, 1, 1, 1];
 
@@ -53,13 +54,20 @@ export default async function TournamentDetailPage({
           </Link>
           <h1 className="font-pixel text-3xl text-digimon-orange">{tournament.name}</h1>
           <div className="flex flex-wrap gap-4 mt-2 text-sm font-mono-pixel text-pixel-gray">
-            <span>📅 {format(new Date(tournament.date), "dd 'de' MMMM 'de' yyyy", { locale: es })}</span>
-            <span>🏷️ {tournament.season}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 shrink-0" />
+              {format(new Date(tournament.date), "dd 'de' MMMM 'de' yyyy", { locale: es })}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Tag className="w-4 h-4 shrink-0" />
+              {tournament.season}
+            </span>
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link href={`/tournaments/${tournament.id}/bracket`} className="pixel-button">
-            🏆 BRACKET / ELIMINATORIAS
+          <Link href={`/tournaments/${tournament.id}/bracket`} className="pixel-button flex items-center gap-2">
+            <Trophy className="w-4 h-4" />
+            BRACKET / ELIMINATORIAS
           </Link>
           {canManage && (
             <>

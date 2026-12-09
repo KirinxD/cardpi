@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { useDialog } from "@/components/dialog-provider";
 
 interface AdminDeck {
   id: string;
@@ -16,13 +17,16 @@ interface AdminDeck {
 
 export default function AdminDecksTable({ decks }: { decks: AdminDeck[] }) {
   const router = useRouter();
+  const dialog = useDialog();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const removeDeck = async (deck: AdminDeck) => {
-    if (!confirm(`¿Eliminar el mazo "${deck.name}" de ${deck.ownerName}?`)) {
-      return;
-    }
+    const confirmed = await dialog.confirm(
+      `¿Eliminar el mazo "${deck.name}" de ${deck.ownerName}?`,
+      { title: "ELIMINAR MAZO", danger: true, confirmLabel: "ELIMINAR" }
+    );
+    if (!confirmed) return;
 
     setBusyId(deck.id);
     setError(null);

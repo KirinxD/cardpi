@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { Package, Sparkles, PenLine } from "lucide-react";
+import { useDialog } from "@/components/dialog-provider";
 
 const postSchema = z.object({
   title: z.string().min(5, "Mínimo 5 caracteres").max(100),
@@ -15,13 +17,14 @@ const postSchema = z.object({
 type PostForm = z.infer<typeof postSchema>;
 
 const TYPES = [
-  { value: "EXPANSION", label: "📦 EXPANSIÓN", desc: "Nuevas cartas, sets, productos" },
-  { value: "PREDICTION", label: "🔮 PREDICCIÓN", desc: "Meta, banlist, cartas rotas" },
-  { value: "GENERAL", label: "📝 GENERAL", desc: "Estrategias, crónicas, lo que sea" },
+  { value: "EXPANSION", label: "EXPANSIÓN", icon: Package, desc: "Nuevas cartas, sets, productos" },
+  { value: "PREDICTION", label: "PREDICCIÓN", icon: Sparkles, desc: "Meta, banlist, cartas rotas" },
+  { value: "GENERAL", label: "GENERAL", icon: PenLine, desc: "Estrategias, crónicas, lo que sea" },
 ];
 
 export default function NewPostPage() {
   const router = useRouter();
+  const dialog = useDialog();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [preview, setPreview] = useState(false);
 
@@ -54,10 +57,14 @@ export default function NewPostPage() {
         router.push(`/posts/${post.id}`);
         router.refresh();
       } else {
-        alert("Error al crear el post");
+        const body = await response.json().catch(() => null);
+        await dialog.alert(body?.error || "Error al crear el post", {
+          title: "ERROR",
+          danger: true,
+        });
       }
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     } finally {
       setIsSubmitting(false);
     }
@@ -114,7 +121,10 @@ export default function NewPostPage() {
                       value={t.value}
                       className="sr-only"
                     />
-                    <p className="font-pixel text-xs text-digimon-green mb-1">{t.label}</p>
+                    <p className="font-pixel text-xs text-digimon-green mb-1 flex items-center gap-2">
+                      <t.icon className="w-4 h-4" />
+                      {t.label}
+                    </p>
                     <p className="font-mono-pixel text-xs text-pixel-gray">{t.desc}</p>
                   </label>
                 ))}

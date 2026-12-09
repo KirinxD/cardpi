@@ -4,11 +4,19 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import DeletePostButton from "@/components/delete-post-button";
+import { Package, Sparkles, PenLine } from "lucide-react";
 
 const TYPE_LABELS = {
-  EXPANSION: "📦 EXPANSIÓN",
-  PREDICTION: "🔮 PREDICCIÓN",
-  GENERAL: "📝 GENERAL",
+  EXPANSION: "EXPANSIÓN",
+  PREDICTION: "PREDICCIÓN",
+  GENERAL: "GENERAL",
+};
+
+const TYPE_ICONS = {
+  EXPANSION: Package,
+  PREDICTION: Sparkles,
+  GENERAL: PenLine,
 };
 
 const TYPE_COLORS = {
@@ -50,6 +58,8 @@ export default async function PostDetailPage({
     notFound();
   }
 
+  const TypeIcon = TYPE_ICONS[post.type];
+
   const isAuthor = session?.user?.id === post.authorId;
 
   return (
@@ -65,7 +75,8 @@ export default async function PostDetailPage({
 
       <header className="pixel-card" style={{ borderColor: "#008f3a" }}>
         <div className="flex items-center gap-3 mb-4">
-          <span className={`font-pixel text-sm ${TYPE_COLORS[post.type]}`}>
+          <span className={`font-pixel text-sm ${TYPE_COLORS[post.type]} inline-flex items-center gap-1.5`}>
+            <TypeIcon className="w-4 h-4" />
             {TYPE_LABELS[post.type]}
           </span>
         </div>
@@ -88,17 +99,7 @@ export default async function PostDetailPage({
             <Link href={`/posts/${post.id}/edit`} className="pixel-button-secondary text-xs">
               EDITAR
             </Link>
-            <form
-              action={`/api/posts/${post.id}`}
-              method="DELETE"
-              onSubmit={(e) => {
-                if (!confirm("¿Eliminar este post?")) e.preventDefault();
-              }}
-            >
-              <button type="submit" className="pixel-button-secondary text-xs" style={{ borderColor: "#ff0000" }}>
-                ELIMINAR
-              </button>
-            </form>
+            <DeletePostButton postId={post.id} />
           </div>
         )}
       </header>

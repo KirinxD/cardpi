@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import { BarChart3 } from "lucide-react";
 
 export default async function StandingsIndexPage() {
   const seasons = await prisma.tournament.findMany({
@@ -38,7 +39,7 @@ export default async function StandingsIndexPage() {
 
       {seasonsWithStats.length === 0 ? (
         <div className="pixel-card text-center py-16" style={{ borderColor: "#008f3a" }}>
-          <div className="text-6xl mb-4">📊</div>
+          <BarChart3 className="w-16 h-16 mb-4 text-digimon-yellow" />
           <h2 className="font-pixel text-xl text-digimon-yellow mb-2">SIN TEMPORADAS</h2>
           <p className="font-mono-pixel text-pixel-gray mb-6 max-w-md mx-auto">
             Crea torneos y asigna una temporada para que aparezca la clasificación anual.

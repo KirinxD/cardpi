@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import ExportJsonButton from "@/components/export-json-button";
 import DeckGallery from "@/components/deck-gallery";
+import { Trophy } from "lucide-react";
 import {
   getDeckComposition,
   normalizeDeckCards,
@@ -92,9 +93,10 @@ export default async function DeckDetailPage({
           {deck.tournament && (
             <Link
               href={`/tournaments/${deck.tournament.id}`}
-              className="pixel-button-secondary flex items-center"
+              className="pixel-button-secondary flex items-center gap-2"
             >
-              🏆 {deck.tournament.name}
+              <Trophy className="w-4 h-4" />
+              {deck.tournament.name}
             </Link>
           )}
         </div>

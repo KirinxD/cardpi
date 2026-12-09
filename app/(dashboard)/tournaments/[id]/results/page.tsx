@@ -7,6 +7,7 @@ import { z } from "zod";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { isAdmin } from "@/lib/roles";
+import { useDialog } from "@/components/dialog-provider";
 
 const resultSchema = z.object({
   userId: z.string().min(1, "Selecciona un jugador"),
@@ -50,6 +51,7 @@ export default function TournamentResultsPage({
   // La página es de solo lectura para visitantes; la gestión es de admin.
   const { data: session } = useSession();
   const canManage = isAdmin(session);
+  const dialog = useDialog();
 
   const [users, setUsers] = useState<User[]>([]);
   const [decks, setDecks] = useState<Deck[]>([]);
@@ -138,10 +140,14 @@ export default function TournamentResultsPage({
         reset({ userId: "", placement: results.length + 1, deckId: "" });
         fetchData();
       } else {
-        alert("Error al guardar resultado");
+        const body = await response.json().catch(() => null);
+        await dialog.alert(body?.error || "Error al guardar resultado", {
+          title: "ERROR",
+          danger: true,
+        });
       }
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     } finally {
       setIsSubmitting(false);
     }
@@ -157,20 +163,25 @@ export default function TournamentResultsPage({
       });
       fetchData();
     } catch {
-      alert("Error al actualizar");
+      await dialog.alert("Error al actualizar", { title: "ERROR", danger: true });
     }
   };
 
   const deleteResult = async (resultId: string) => {
     if (!tournamentId) return;
-    if (!confirm("¿Eliminar este resultado?")) return;
+    const confirmed = await dialog.confirm("¿Eliminar este resultado?", {
+      title: "ELIMINAR RESULTADO",
+      danger: true,
+      confirmLabel: "ELIMINAR",
+    });
+    if (!confirmed) return;
     try {
       await fetch(`/api/tournaments/${tournamentId}/results/${resultId}`, {
         method: "DELETE",
       });
       fetchData();
     } catch {
-      alert("Error al eliminar");
+      await dialog.alert("Error al eliminar", { title: "ERROR", danger: true });
     }
   };
 

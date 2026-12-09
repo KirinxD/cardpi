@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { Layers, Trophy } from "lucide-react";
 import { getDeckComposition, normalizeDeckCards } from "@/lib/deck-schema";
 
 export default async function DecksPage() {
@@ -47,7 +48,7 @@ export default async function DecksPage() {
 
       {decks.length === 0 ? (
         <div className="pixel-card text-center py-16" style={{ borderColor: "#008f3a" }}>
-          <div className="text-6xl mb-4">🃏</div>
+          <Layers className="w-16 h-16 mb-4 text-digimon-green" />
           <h2 className="font-pixel text-xl text-digimon-green mb-2">SIN MAZOS AÚN</h2>
           <p className="font-mono-pixel text-pixel-gray mb-6 max-w-md mx-auto">
             Crea tu primer mazo para los torneos. Busca cartas, ajusta cantidades y exporta para compartir.
@@ -74,8 +75,9 @@ export default async function DecksPage() {
                   </p>
                 </div>
                 {deck.tournament && (
-                  <span className="font-pixel text-xs text-digimon-orange bg-crt-dark px-2 py-1 border-2 border-digimon-orange whitespace-nowrap">
-                    🏆 {deck.tournament.name}
+                  <span className="font-pixel text-xs text-digimon-orange bg-crt-dark px-2 py-1 border-2 border-digimon-orange whitespace-nowrap inline-flex items-center gap-1.5">
+                    <Trophy className="w-3.5 h-3.5 shrink-0" />
+                    {deck.tournament.name}
                   </span>
                 )}
               </div>

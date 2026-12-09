@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useDialog } from "@/components/dialog-provider";
 
 interface AdminUser {
   id: string;
@@ -20,6 +21,7 @@ export default function AdminUsersTable({
   currentUserId: string;
 }) {
   const router = useRouter();
+  const dialog = useDialog();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -50,41 +52,52 @@ export default function AdminUsersTable({
 
   const toggleRole = async (user: AdminUser) => {
     const next = user.role === "ADMIN" ? "USER" : "ADMIN";
-    if (
-      next === "USER" &&
-      !confirm(`¿Quitar el rol de administrador a ${user.name}?`)
-    ) {
-      return;
+    if (next === "USER") {
+      const confirmed = await dialog.confirm(
+        `¿Quitar el rol de administrador a ${user.name}?`,
+        { title: "CAMBIAR ROL", danger: true }
+      );
+      if (!confirmed) return;
     }
     await patch(user, { role: next });
   };
 
   const toggleActive = async (user: AdminUser) => {
     if (user.active) {
-      if (
-        !confirm(
-          `¿Dar de baja a ${user.name}? No podrá iniciar sesión y se cerrará su sesión actual.`
-        )
-      ) {
-        return;
-      }
-    } else if (!confirm(`¿Reactivar la cuenta de ${user.name}?`)) {
-      return;
+      const confirmed = await dialog.confirm(
+        `¿Dar de baja a ${user.name}? No podrá iniciar sesión y se cerrará su sesión actual.`,
+        { title: "BAJA DE USUARIO", danger: true, confirmLabel: "BAJA" }
+      );
+      if (!confirmed) return;
+    } else {
+      const confirmed = await dialog.confirm(
+        `¿Reactivar la cuenta de ${user.name}?`,
+        { title: "REACTIVAR CUENTA", confirmLabel: "ALTA" }
+      );
+      if (!confirmed) return;
     }
     await patch(user, { active: !user.active });
   };
 
   const changePassword = async (user: AdminUser) => {
-    const pw = prompt(
-      `Nueva contraseña para ${user.name} (mínimo 6 caracteres):`
+    const pw = await dialog.prompt(
+      `Nueva contraseña para ${user.name} (mínimo 6 caracteres):`,
+      {
+        title: "CAMBIAR CONTRASEÑA",
+        inputType: "password",
+        placeholder: "Nueva contraseña",
+        confirmLabel: "GUARDAR",
+        validate: (v) =>
+          v.length >= 6
+            ? null
+            : "La contraseña debe tener al menos 6 caracteres",
+      }
     );
     if (pw === null) return;
-    if (pw.length < 6) {
-      setError("La contraseña debe tener al menos 6 caracteres");
-      return;
-    }
     if (await patch(user, { password: pw })) {
-      alert(`Contraseña de ${user.name} actualizada`);
+      await dialog.alert(`Contraseña de ${user.name} actualizada`, {
+        title: "CONTRASEÑA ACTUALIZADA",
+      });
     }
   };
 

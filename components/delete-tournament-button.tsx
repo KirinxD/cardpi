@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useDialog } from "@/components/dialog-provider";
 
 /**
- * Botón de administración para borrar un torneo (con confirmación).
+ * Botón de administración para borrar un torneo (confirmación en modal).
  * Borra el torneo y toda su cascada (rondas, combates, inscripciones,
  * resultados) vía DELETE /api/tournaments/[id].
  */
@@ -16,16 +17,15 @@ export default function DeleteTournamentButton({
   tournamentName: string;
 }) {
   const router = useRouter();
+  const dialog = useDialog();
   const [busy, setBusy] = useState(false);
 
   const handleDelete = async () => {
-    if (
-      !confirm(
-        `¿Eliminar el torneo "${tournamentName}"?\n\nSe borrarán sus rondas, combates, inscripciones y resultados. Esta acción no se puede deshacer.`
-      )
-    ) {
-      return;
-    }
+    const confirmed = await dialog.confirm(
+      `¿Eliminar el torneo "${tournamentName}"?\n\nSe borrarán sus rondas, combates, inscripciones y resultados. Esta acción no se puede deshacer.`,
+      { title: "ELIMINAR TORNEO", danger: true, confirmLabel: "ELIMINAR" }
+    );
+    if (!confirmed) return;
 
     setBusy(true);
     try {
@@ -38,9 +38,12 @@ export default function DeleteTournamentButton({
         return;
       }
       const body = await res.json().catch(() => null);
-      alert(body?.error || "Error al eliminar el torneo");
+      await dialog.alert(body?.error || "Error al eliminar el torneo", {
+        title: "ERROR",
+        danger: true,
+      });
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     } finally {
       setBusy(false);
     }
@@ -51,7 +54,7 @@ export default function DeleteTournamentButton({
       onClick={handleDelete}
       disabled={busy}
       className="pixel-button-secondary text-xs"
-      style={{ borderColor: "#cc5400", color: "#ff7043" }}
+      style={{ borderColor: "#cc5400" }}
     >
       {busy ? "ELIMINANDO..." : "ELIMINAR TORNEO"}
     </button>

@@ -2,6 +2,15 @@
 
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
+import {
+  Layers,
+  Trophy,
+  BarChart3,
+  PenLine,
+  UserPlus,
+  Heart,
+  Wrench,
+} from "lucide-react";
 import { isAdmin } from "@/lib/roles";
 
 export default function Home() {
@@ -37,7 +46,7 @@ export default function Home() {
                   href="/admin"
                   className="flex items-center gap-1 px-4 py-2 font-pixel text-xs text-digimon-yellow hover:text-digimon-green hover:bg-crt-border/50 transition-all rounded-lg border-2 border-digimon-yellow/40 hover:border-crt-border"
                 >
-                  <span>🛠️</span>
+                  <Wrench className="w-4 h-4" />
                   <span>PANEL</span>
                 </Link>
               )}
@@ -86,7 +95,7 @@ export default function Home() {
               href={session ? "/decks/new" : "/auth/signup"}
               className="pixel-card group hover:border-digimon-green hover:shadow-[0_0_30px_rgba(0,184,74,0.4)] transition-all duration-200"
             >
-              <div className="text-6xl mb-4">🃏</div>
+              <Layers className="w-16 h-16 mb-4 text-digimon-green" />
               <h3 className="font-pixel text-lg text-digimon-green mb-2">
                 CONSTRUCTOR DE MAZOS
               </h3>
@@ -100,7 +109,7 @@ export default function Home() {
               href={session ? "/tournaments/new" : "/auth/signup"}
               className="pixel-card group hover:border-digimon-orange hover:shadow-[0_0_30px_rgba(255,107,0,0.4)] transition-all duration-200"
             >
-              <div className="text-6xl mb-4">🏆</div>
+              <Trophy className="w-16 h-16 mb-4 text-digimon-orange" />
               <h3 className="font-pixel text-lg text-digimon-orange mb-2">
                 TORNEOS MENSUALES
               </h3>
@@ -114,7 +123,7 @@ export default function Home() {
               href="/standings"
               className="pixel-card group hover:border-digimon-yellow hover:shadow-[0_0_30px_rgba(255,204,0,0.4)] transition-all duration-200"
             >
-              <div className="text-6xl mb-4">📊</div>
+              <BarChart3 className="w-16 h-16 mb-4 text-digimon-yellow" />
               <h3 className="font-pixel text-lg text-digimon-yellow mb-2">
                 CLASIFICACIÓN ANUAL
               </h3>
@@ -126,8 +135,9 @@ export default function Home() {
           </div>
 
           <section className="pixel-card">
-            <h3 className="font-pixel text-xl text-digimon-green mb-6 text-center">
-              📝 ZONA LIBRE - BLOG
+            <h3 className="font-pixel text-xl text-digimon-green mb-6 text-center flex items-center justify-center gap-3">
+              <PenLine className="w-6 h-6" />
+              ZONA LIBRE - BLOG
             </h3>
             <p className="font-mono-pixel text-pixel-white text-center mb-6 leading-relaxed">
               Escribe sobre nuevas expansiones, haz predicciones, comparte
@@ -152,8 +162,9 @@ export default function Home() {
               className="pixel-card text-center"
               style={{ borderColor: "#ff6b00" }}
             >
-              <h3 className="font-pixel text-xl text-digimon-orange mb-4">
-                🔐 ÚNETE AL GRUPO
+              <h3 className="font-pixel text-xl text-digimon-orange mb-4 flex items-center justify-center gap-3">
+                <UserPlus className="w-6 h-6" />
+                ÚNETE AL GRUPO
               </h3>
               <p className="font-mono-pixel text-pixel-white mb-6 leading-relaxed">
                 Regístrate para crear mazos, registrar torneos y escribir en el
@@ -178,7 +189,9 @@ export default function Home() {
 
           <footer className="text-center py-8">
             <p className="font-pixel text-xs text-pixel-gray">
-              HECHO CON ❤️ PARA LOS PIBES | NEXT.JS + PRISMA + NEON
+              HECHO CON{" "}
+              <Heart className="inline-block w-4 h-4 mx-1 text-digimon-orange align-[-2px]" />{" "}
+              PARA LOS PIBES | NEXT.JS + PRISMA + NEON
             </p>
             <p className="font-mono-pixel text-xs text-pixel-gray mt-2">
               API DE CARTAS: DIGIMONCARD.IO | PWA INSTALABLE EN MÓVIL

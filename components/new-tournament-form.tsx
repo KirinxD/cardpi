@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useDialog } from "@/components/dialog-provider";
 
 const tournamentSchema = z.object({
   name: z.string().min(2, "Mínimo 2 caracteres").max(80),
@@ -16,6 +17,7 @@ type TournamentForm = z.infer<typeof tournamentSchema>;
 
 export default function NewTournamentForm() {
   const router = useRouter();
+  const dialog = useDialog();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const {
@@ -45,10 +47,13 @@ export default function NewTournamentForm() {
         router.refresh();
       } else {
         const body = await response.json().catch(() => null);
-        alert(body?.error || "Error al crear el torneo");
+        await dialog.alert(body?.error || "Error al crear el torneo", {
+          title: "ERROR",
+          danger: true,
+        });
       }
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     } finally {
       setIsSubmitting(false);
     }

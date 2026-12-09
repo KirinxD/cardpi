@@ -1,14 +1,15 @@
 import { ReactNode } from "react";
 import Link from "next/link";
+import { Layers, Trophy, BarChart3, PenLine, Wrench } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import SignOutButton from "@/components/sign-out-button";
 
 const navigation = [
-  { href: "/decks", label: "MAZOS", icon: "🃏" },
-  { href: "/tournaments", label: "TORNEOS", icon: "🏆" },
-  { href: "/standings", label: "CLASIFICACIÓN", icon: "📊" },
-  { href: "/posts", label: "BLOG", icon: "📝" },
+  { href: "/decks", label: "MAZOS", icon: Layers },
+  { href: "/tournaments", label: "TORNEOS", icon: Trophy },
+  { href: "/standings", label: "CLASIFICACIÓN", icon: BarChart3 },
+  { href: "/posts", label: "BLOG", icon: PenLine },
 ];
 
 export default async function DashboardLayout({
@@ -32,7 +33,7 @@ export default async function DashboardLayout({
               href={item.href}
               className="flex items-center gap-1 px-4 py-2 font-pixel text-xs text-pixel-white hover:text-digimon-green hover:bg-crt-border/50 transition-all rounded-lg border-2 border-transparent hover:border-crt-border"
             >
-              <span>{item.icon}</span>
+              <item.icon className="w-4 h-4" />
               <span>{item.label}</span>
             </Link>
           ))}
@@ -41,7 +42,7 @@ export default async function DashboardLayout({
               href="/admin"
               className="flex items-center gap-1 px-4 py-2 font-pixel text-xs text-digimon-yellow hover:text-digimon-green hover:bg-crt-border/50 transition-all rounded-lg border-2 border-digimon-yellow/40 hover:border-crt-border"
             >
-              <span>🛠️</span>
+              <Wrench className="w-4 h-4" />
               <span>PANEL</span>
             </Link>
           )}

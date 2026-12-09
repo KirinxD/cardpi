@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Search } from "lucide-react";
+import { useDialog } from "@/components/dialog-provider";
 import { searchCards, formatCardForDeck, type DigimonCard } from "@/lib/digimon-api";
 import {
   deckSchema,
@@ -43,6 +45,7 @@ export default function DeckBuilder({
   users?: { id: string; name: string }[];
 }) {
   const router = useRouter();
+  const dialog = useDialog();
   const [isSubmitting, setIsSubmitting] = useState(false);
   // Usuario destino al crear ("" = yo mismo). Solo el admin ve el selector.
   const [targetUserId, setTargetUserId] = useState("");
@@ -244,10 +247,13 @@ export default function DeckBuilder({
         router.refresh();
       } else {
         const error = await response.json().catch(() => null);
-        alert(error?.error || "Error al guardar el mazo");
+        await dialog.alert(error?.error || "Error al guardar el mazo", {
+          title: "ERROR",
+          danger: true,
+        });
       }
     } catch {
-      alert("Error de conexión");
+      await dialog.alert("Error de conexión", { title: "ERROR", danger: true });
     } finally {
       setIsSubmitting(false);
     }
@@ -399,7 +405,7 @@ export default function DeckBuilder({
                   BUSCAR CARTAS
                 </h2>
                 <div className="flex items-center gap-2 text-xs font-mono-pixel text-pixel-gray">
-                  <span>🔍</span>
+                  <Search className="w-4 h-4" />
                   <span>
                     {isSearching
                       ? "BUSCANDO..."

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-guard";
+import { Users, Layers, Trophy, PenLine } from "lucide-react";
 
 export default async function AdminHomePage() {
   await requireAdmin();
@@ -16,7 +17,7 @@ export default async function AdminHomePage() {
     {
       href: "/admin/users",
       label: "USUARIOS",
-      icon: "👥",
+      icon: Users,
       count: users,
       description: "Gestionar cuentas y roles (USER/ADMIN)",
       borderColor: "#008f3a",
@@ -24,7 +25,7 @@ export default async function AdminHomePage() {
     {
       href: "/admin/decks",
       label: "MAZOS",
-      icon: "🃏",
+      icon: Layers,
       count: decks,
       description: "Ver, editar o borrar cualquier mazo",
       borderColor: "#00b84a",
@@ -32,7 +33,7 @@ export default async function AdminHomePage() {
     {
       href: "/tournaments",
       label: "TORNEOS",
-      icon: "🏆",
+      icon: Trophy,
       count: tournaments,
       description: "Crear torneos y gestionar rondas y resultados",
       borderColor: "#cc5400",
@@ -40,7 +41,7 @@ export default async function AdminHomePage() {
     {
       href: "/posts",
       label: "BLOG",
-      icon: "📝",
+      icon: PenLine,
       count: posts,
       description: "Entradas del blog",
       borderColor: "#0066cc",
@@ -64,7 +65,7 @@ export default async function AdminHomePage() {
             className="pixel-card flex items-center gap-4 p-5 hover:border-digimon-green transition-colors"
             style={{ borderColor: section.borderColor }}
           >
-            <span className="text-4xl">{section.icon}</span>
+            <section.icon className="w-8 h-8 text-pixel-white shrink-0" />
             <div className="flex-1 min-w-0">
               <div className="flex items-baseline gap-3">
                 <h2 className="font-pixel text-lg text-digimon-green">{section.label}</h2>

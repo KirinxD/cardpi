@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { Trophy, Calendar, Tag } from "lucide-react";
 
 export default async function TournamentsPage() {
   const session = await auth();
@@ -34,7 +35,7 @@ export default async function TournamentsPage() {
 
       {tournaments.length === 0 ? (
         <div className="pixel-card text-center py-16" style={{ borderColor: "#cc5400" }}>
-          <div className="text-6xl mb-4">🏆</div>
+          <Trophy className="w-16 h-16 mb-4 text-digimon-orange" />
           <h2 className="font-pixel text-xl text-digimon-orange mb-2">SIN TORNEOS AÚN</h2>
           <p className="font-mono-pixel text-pixel-gray mb-6 max-w-md mx-auto">
             {admin
@@ -60,8 +61,14 @@ export default async function TournamentsPage() {
                   {tournament.name}
                 </h3>
                 <div className="flex flex-wrap gap-4 mt-2 text-sm font-mono-pixel text-pixel-gray">
-                  <span>📅 {format(new Date(tournament.date), "dd 'de' MMMM 'de' yyyy", { locale: es })}</span>
-                  <span>🏷️ {tournament.season}</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="w-4 h-4 shrink-0" />
+                    {format(new Date(tournament.date), "dd 'de' MMMM 'de' yyyy", { locale: es })}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Tag className="w-4 h-4 shrink-0" />
+                    {tournament.season}
+                  </span>
                 </div>
               </div>
               <div className="flex items-center gap-6 text-right">
