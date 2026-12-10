@@ -1,21 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { VT323, Press_Start_2P } from "next/font/google";
+import { Geist, Geist_Mono, Press_Start_2P } from "next/font/google";
 import { Providers } from "@/lib/providers";
 import "./globals.css";
 
-const vt323 = VT323({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-mono-pixel",
+  variable: "--font-geist-sans",
   display: "swap",
-  weight: "400",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 const pressStart = Press_Start_2P({
   subsets: ["latin"],
-  variable: "--font-pixel",
+  variable: "--font-pixel-display",
   display: "swap",
   weight: "400",
 });
+
 export const metadata: Metadata = {
   title: "DTP-LOSPI",
   description:
@@ -29,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#00b84a",
+  themeColor: "#22d3ee",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -43,9 +49,9 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${vt323.variable} ${pressStart.variable} h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} ${pressStart.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col crt-scanlines">
+      <body className="min-h-full flex flex-col antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

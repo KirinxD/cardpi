@@ -53,8 +53,7 @@ export default function DeleteTournamentButton({
     <button
       onClick={handleDelete}
       disabled={busy}
-      className="pixel-button-secondary text-xs"
-      style={{ borderColor: "#cc5400" }}
+      className="btn-danger text-xs"
     >
       {busy ? "ELIMINANDO..." : "ELIMINAR TORNEO"}
     </button>

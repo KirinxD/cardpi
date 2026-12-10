@@ -15,6 +15,7 @@ import {
   MAIN_DECK_SIZE,
   MAX_LEVEL2_CARDS,
 } from "@/lib/deck-schema";
+import { ViewTransition } from "react";
 
 export default async function DeckDetailPage({
   params,
@@ -60,113 +61,114 @@ export default async function DeckDetailPage({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <Link
-            href="/decks"
-            className="font-pixel text-xs text-pixel-gray hover:text-digimon-green transition-colors mb-2 inline-block"
-          >
-            ← VOLVER A MAZOS
-          </Link>
-          <h1 className="font-pixel text-3xl text-digimon-green">
-            {deck.name}
-          </h1>
-          <p className="font-mono-pixel text-pixel-gray mt-1">
-            Por {deck.user.name} • {mainCount} cartas de mazo + {level2Count} de
-            nivel 2
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          {isOwner && (
+    <ViewTransition>
+      <div className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
             <Link
-              href={`/decks/${deck.id}/edit`}
-              className="pixel-button-secondary"
+              href="/decks"
+              className="text-xs text-zinc-400 hover:text-white transition-colors mb-2 inline-block"
             >
-              EDITAR
+              ← VOLVER A MAZOS
             </Link>
-          )}
-          <ExportJsonButton
-            data={exportData}
-            filename={`${deck.name.replace(/\s+/g, "-")}.json`}
-          />
-          {deck.tournament && (
-            <Link
-              href={`/tournaments/${deck.tournament.id}`}
-              className="pixel-button-secondary flex items-center gap-2"
-            >
-              <Trophy className="w-4 h-4" />
-              {deck.tournament.name}
-            </Link>
-          )}
-        </div>
-      </div>
-
-      {deck.description && (
-        <div className="pixel-card" style={{ borderColor: "#008f3a" }}>
-          <h2 className="font-pixel text-lg text-digimon-green mb-3">
-            DESCRIPCIÓN
-          </h2>
-          <p className="font-mono-pixel text-pixel-white whitespace-pre-wrap">
-            {deck.description}
-          </p>
-        </div>
-      )}
-
-      <section className="pixel-card" style={{ borderColor: "#008f3a" }}>
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <h2 className="font-pixel text-lg text-digimon-green">
-            CARTAS DEL MAZO
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            <span
-              className={`font-pixel text-sm bg-crt-dark px-3 py-1 border-2 ${
-                mainCount === MAIN_DECK_SIZE
-                  ? "text-digimon-yellow border-digimon-yellow"
-                  : "text-digimon-orange border-digimon-orange"
-              }`}
-            >
-              MAZO {mainCount}/{MAIN_DECK_SIZE}
-            </span>
-            <span
-              className={`font-pixel text-sm bg-crt-dark px-3 py-1 border-2 ${
-                level2Count <= MAX_LEVEL2_CARDS
-                  ? "text-digimon-yellow border-digimon-yellow"
-                  : "text-digimon-orange border-digimon-orange"
-              }`}
-            >
-              DIGI-EGG {level2Count}/{MAX_LEVEL2_CARDS}
-            </span>
+            <h1 className="text-3xl text-white">
+              {deck.name}
+            </h1>
+            <p className="font-sans text-zinc-400 mt-1">
+              Por {deck.user.name} • {mainCount} cartas de mazo + {level2Count} de
+              nivel 2
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {isOwner && (
+              <Link
+                href={`/decks/${deck.id}/edit`}
+                className="btn-secondary"
+              >
+                EDITAR
+              </Link>
+            )}
+            <ExportJsonButton
+              data={exportData}
+              filename={`${deck.name.replace(/\s+/g, "-")}.json`}
+            />
+            {deck.tournament && (
+              <Link
+                href={`/tournaments/${deck.tournament.id}`}
+                className="btn-secondary flex items-center gap-2"
+              >
+                <Trophy className="w-4 h-4" />
+                {deck.tournament.name}
+              </Link>
+            )}
           </div>
         </div>
-        <p className="font-mono-pixel text-xs text-pixel-gray mb-4">
-          Ordenadas por nivel (2 → 7), después Options y Tamers. Pasa el ratón
-          por una carta (o tócala) para verla ampliada con sus efectos.
-        </p>
 
-        <DeckGallery cards={orderedCards} />
-      </section>
+        {deck.description && (
+          <div className="card">
+            <h2 className="text-lg text-white mb-3">
+              DESCRIPCIÓN
+            </h2>
+            <p className="font-sans text-zinc-100 whitespace-pre-wrap">
+              {deck.description}
+            </p>
+          </div>
+        )}
 
-      <div
-        className="pixel-card text-center"
-        style={{ borderColor: "#008f3a" }}
-      >
-        <p className="font-mono-pixel text-pixel-gray text-sm">
-          Creado:{" "}
-          {format(new Date(deck.createdAt), "dd 'de' MMMM 'de' yyyy", {
-            locale: es,
-          })}
-          {deck.updatedAt !== deck.createdAt && (
-            <>
-              <span className="mx-2">•</span>
-              Actualizado:{" "}
-              {format(new Date(deck.updatedAt), "dd 'de' MMMM 'de' yyyy", {
-                locale: es,
-              })}
-            </>
-          )}
-        </p>
+        <section className="card">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 className="text-lg text-white">
+              CARTAS DEL MAZO
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              <span
+                className={`text-sm bg-zinc-900 px-3 py-1 border ${
+                  mainCount === MAIN_DECK_SIZE
+                    ? "text-cyan-400 border-cyan-400/40"
+                    : "text-cyan-400 border-cyan-400/40"
+                }`}
+              >
+                MAZO {mainCount}/{MAIN_DECK_SIZE}
+              </span>
+              <span
+                className={`text-sm bg-zinc-900 px-3 py-1 border ${
+                  level2Count <= MAX_LEVEL2_CARDS
+                    ? "text-cyan-400 border-cyan-400/40"
+                    : "text-cyan-400 border-cyan-400/40"
+                }`}
+              >
+                DIGI-EGG {level2Count}/{MAX_LEVEL2_CARDS}
+              </span>
+            </div>
+          </div>
+          <p className="font-sans text-xs text-zinc-400 mb-4">
+            Ordenadas por nivel (2 → 7), después Options y Tamers. Pasa el ratón
+            por una carta (o tócala) para verla ampliada con sus efectos.
+          </p>
+
+          <DeckGallery cards={orderedCards} />
+        </section>
+
+        <div
+          className="card text-center"
+        >
+          <p className="font-sans text-zinc-400 text-sm">
+            Creado:{" "}
+            {format(new Date(deck.createdAt), "dd 'de' MMMM 'de' yyyy", {
+              locale: es,
+            })}
+            {deck.updatedAt !== deck.createdAt && (
+              <>
+                <span className="mx-2">•</span>
+                Actualizado:{" "}
+                {format(new Date(deck.updatedAt), "dd 'de' MMMM 'de' yyyy", {
+                  locale: es,
+                })}
+              </>
+            )}
+          </p>
+        </div>
       </div>
-    </div>
+    </ViewTransition>
   );
 }

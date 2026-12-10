@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/roles";
 import DeckBuilder from "@/components/deck-builder";
+import { ViewTransition } from "react";
 
 export default async function NewDeckPage() {
   const session = await auth();
@@ -15,5 +16,9 @@ export default async function NewDeckPage() {
       })
     : undefined;
 
-  return <DeckBuilder users={users} />;
+  return (
+    <ViewTransition>
+      <DeckBuilder users={users} />
+    </ViewTransition>
+  );
 }

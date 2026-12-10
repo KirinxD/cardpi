@@ -4,8 +4,8 @@
   "description": "Track your Digimon card tournaments, decks, and standings with friends",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a1a0a",
-  "theme_color": "#00b84a",
+  "background_color": "#09090b",
+  "theme_color": "#22d3ee",
   "orientation": "portrait-primary",
   "icons": [
     {

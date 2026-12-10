@@ -77,8 +77,7 @@ export function useDialog(): DialogAPI {
   return ctx;
 }
 
-const GHOST_BUTTON =
-  "font-pixel text-xs uppercase px-6 py-3 border-4 border-crt-border text-pixel-gray hover:text-pixel-white hover:border-pixel-gray transition-colors";
+const GHOST_BUTTON = "btn-secondary text-xs";
 
 export function DialogProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<DialogConfig | null>(null);
@@ -207,17 +206,18 @@ export function DialogProvider({ children }: { children: ReactNode }) {
               role="dialog"
               aria-modal="true"
               aria-label={state.title}
-              className="pixel-card w-full max-w-md dialog-in"
-              style={state.danger ? { borderColor: "#cc5400" } : undefined}
+              className={`card w-full max-w-md dialog-in${
+                state.danger ? " border-rose-500/50" : ""
+              }`}
             >
               <h2
-                className={`font-pixel text-xs mb-4 ${
-                  state.danger ? "text-digimon-orange" : "text-digimon-yellow"
+                className={`text-xs mb-4 ${
+                  state.danger ? "text-rose-400" : "text-cyan-400"
                 }`}
               >
                 {state.title}
               </h2>
-              <p className="font-mono-pixel text-lg text-pixel-white whitespace-pre-line leading-snug">
+              <p className="font-sans text-lg text-zinc-100 whitespace-pre-line leading-snug">
                 {state.message}
               </p>
 
@@ -225,7 +225,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
                 <div className="mt-4">
                   <input
                     type={state.inputType}
-                    className="pixel-input"
+                    className="input"
                     placeholder={state.placeholder}
                     value={value}
                     autoFocus
@@ -236,7 +236,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
                   />
                   {error && (
                     <p
-                      className="font-mono-pixel text-sm text-digimon-orange mt-1"
+                      className="font-sans text-sm text-rose-400 mt-1"
                       role="alert"
                     >
                       {error}
@@ -258,9 +258,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   autoFocus={state.kind !== "prompt"}
-                  className={
-                    state.danger ? "pixel-button-secondary" : "pixel-button"
-                  }
+                  className={state.danger ? "btn-danger" : "btn"}
                   onClick={submit}
                 >
                   {state.confirmLabel}

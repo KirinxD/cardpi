@@ -41,30 +41,30 @@ export function SignInForm() {
 
   return (
     <div className="w-full max-w-md">
-      <div className="pixel-card text-center mb-8" style={{ borderColor: "#00b84a" }}>
-        <h1 className="font-pixel text-2xl text-digimon-green mb-2">INICIAR SESIÓN</h1>
-        <p className="font-mono-pixel text-pixel-gray">
+      <div className="card text-center mb-8">
+        <h1 className="text-2xl text-white mb-2">INICIAR SESIÓN</h1>
+        <p className="font-sans text-zinc-400">
           Accede a tu cuenta de DigiDestined
         </p>
       </div>
 
       {error && (
-        <div className="pixel-card mb-6 text-center" style={{ borderColor: "#ff6b00" }}>
-          <p className="font-mono-pixel text-digimon-orange">
+        <div className="card mb-6 text-center">
+          <p className="font-sans text-rose-400">
             {authErrorMessage(error, errorCode)}
           </p>
         </div>
       )}
 
       {formError && (
-        <div className="pixel-card mb-6 text-center" style={{ borderColor: "#ff6b00" }}>
-          <p className="font-mono-pixel text-digimon-orange">{formError}</p>
+        <div className="card mb-6 text-center">
+          <p className="font-sans text-rose-400">{formError}</p>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="pixel-card space-y-6" style={{ borderColor: "#008f3a" }}>
+      <form onSubmit={handleSubmit} className="card space-y-6">
         <div>
-          <label htmlFor="email" className="font-pixel text-xs text-digimon-green block mb-2">
+          <label htmlFor="email" className="text-xs text-zinc-400 block mb-2">
             EMAIL
           </label>
           <input
@@ -72,7 +72,7 @@ export function SignInForm() {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="pixel-input"
+            className="input"
             placeholder="tu@email.com"
             required
             autoComplete="email"
@@ -81,7 +81,7 @@ export function SignInForm() {
         </div>
 
         <div>
-          <label htmlFor="password" className="font-pixel text-xs text-digimon-green block mb-2">
+          <label htmlFor="password" className="text-xs text-zinc-400 block mb-2">
             CONTRASEÑA
           </label>
           <input
@@ -89,7 +89,7 @@ export function SignInForm() {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="pixel-input"
+            className="input"
             placeholder="••••••••"
             required
             minLength={6}
@@ -100,22 +100,22 @@ export function SignInForm() {
 
         <button
           type="submit"
-          className="pixel-button w-full text-sm"
+          className="btn w-full text-sm"
           disabled={isLoading}
         >
           {isLoading ? "ACCEDIENDO..." : "ENTRAR"}
         </button>
       </form>
 
-      <p className="font-mono-pixel text-xs text-pixel-gray text-center mt-6">
+      <p className="font-sans text-xs text-zinc-400 text-center mt-6">
         ¿No tienes cuenta?{" "}
-        <Link href="/auth/signup" className="text-digimon-orange hover:text-digimon-yellow underline">
+        <Link href="/auth/signup" className="text-cyan-400 hover:text-white underline">
           REGÍSTRATE
         </Link>
       </p>
 
       <Link href="/" className="block text-center mt-4">
-        <span className="font-pixel text-xs text-pixel-gray hover:text-digimon-green transition-colors">
+        <span className="text-xs text-zinc-400 hover:text-white transition-colors">
           ← VOLVER AL INICIO
         </span>
       </Link>

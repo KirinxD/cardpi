@@ -104,51 +104,51 @@ export default function AdminUsersTable({
   return (
     <div className="space-y-3">
       {error && (
-        <p className="font-mono-pixel text-xs text-digimon-orange" role="alert">
+        <p className="font-sans text-xs text-rose-400" role="alert">
           {error}
         </p>
       )}
 
-      <div className="pixel-card overflow-x-auto" style={{ borderColor: "#008f3a" }}>
+      <div className="card overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="border-b-2 border-crt-border">
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left">JUGADOR</th>
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left">EMAIL</th>
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left w-20">MAZOS</th>
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left w-24">ROL</th>
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left w-72">ACCIONES</th>
+            <tr className="border-b border-white/10">
+              <th className="text-xs text-zinc-400 pb-2 text-left">JUGADOR</th>
+              <th className="text-xs text-zinc-400 pb-2 text-left">EMAIL</th>
+              <th className="text-xs text-zinc-400 pb-2 text-left w-20">MAZOS</th>
+              <th className="text-xs text-zinc-400 pb-2 text-left w-24">ROL</th>
+              <th className="text-xs text-zinc-400 pb-2 text-left w-72">ACCIONES</th>
             </tr>
           </thead>
           <tbody>
             {users.map((user) => (
               <tr
                 key={user.id}
-                className={`border-b border-crt-border/50 ${user.active ? "" : "opacity-60"}`}
+                className={`border-b border-white/10 ${user.active ? "" : "opacity-60"}`}
               >
-                <td className="font-mono-pixel text-sm text-pixel-white py-2">
+                <td className="font-sans text-sm text-zinc-100 py-2">
                   {user.name}
                   {user.id === currentUserId && (
-                    <span className="text-digimon-green"> (tú)</span>
+                    <span className="text-cyan-400"> (tú)</span>
                   )}
                   {!user.active && (
-                    <span className="font-pixel text-xs text-digimon-orange ml-2 border border-digimon-orange px-1">
+                    <span className="text-xs text-rose-400 ml-2 border border-rose-400/40 px-1">
                       BAJA
                     </span>
                   )}
                 </td>
-                <td className="font-mono-pixel text-xs text-pixel-gray py-2">
+                <td className="font-sans text-xs text-zinc-400 py-2">
                   {user.email}
                 </td>
-                <td className="font-pixel text-sm text-digimon-green text-center py-2">
+                <td className="text-sm text-cyan-400 text-center py-2">
                   {user._count?.decks ?? 0}
                 </td>
                 <td className="py-2">
                   <span
-                    className={`font-pixel text-xs px-2 py-1 border-2 ${
+                    className={`text-xs px-2 py-1 border ${
                       user.role === "ADMIN"
-                        ? "text-digimon-yellow border-digimon-yellow"
-                        : "text-pixel-gray border-crt-border"
+                        ? "text-cyan-400 border-cyan-400/40"
+                        : "text-zinc-400 border-white/10"
                     }`}
                   >
                     {user.role}
@@ -161,14 +161,14 @@ export default function AdminUsersTable({
                         <button
                           onClick={() => toggleRole(user)}
                           disabled={busyId === user.id}
-                          className="pixel-button-secondary text-xs"
+                          className="btn-secondary text-xs"
                         >
                           {user.role === "ADMIN" ? "QUITAR ADMIN" : "HACER ADMIN"}
                         </button>
                         <button
                           onClick={() => toggleActive(user)}
                           disabled={busyId === user.id}
-                          className="pixel-button-secondary text-xs"
+                          className="btn-secondary text-xs"
                         >
                           {user.active ? "BAJA" : "ALTA"}
                         </button>
@@ -177,13 +177,13 @@ export default function AdminUsersTable({
                     <button
                       onClick={() => changePassword(user)}
                       disabled={busyId === user.id}
-                      className="pixel-button-secondary text-xs"
+                      className="btn-secondary text-xs"
                     >
                       PASSWORD
                     </button>
                   </div>
                   {busyId === user.id && (
-                    <span className="font-mono-pixel text-xs text-pixel-gray block mt-1">
+                    <span className="font-sans text-xs text-zinc-400 block mt-1">
                       GUARDANDO...
                     </span>
                   )}

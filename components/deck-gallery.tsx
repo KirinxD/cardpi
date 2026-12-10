@@ -96,7 +96,7 @@ export default function DeckGallery({ cards }: { cards: DeckCard[] }) {
     <>
       <div className="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-9 lg:grid-cols-11 gap-3">
         {cards.length === 0 ? (
-          <p className="font-mono-pixel text-pixel-gray text-center py-8 col-span-full">
+          <p className="font-sans text-zinc-400 text-center py-8 col-span-full">
             Sin cartas
           </p>
         ) : (
@@ -119,24 +119,24 @@ export default function DeckGallery({ cards }: { cards: DeckCard[] }) {
                     width={63}
                     height={88}
                     sizes="(max-width: 640px) 19vw, (max-width: 768px) 13vw, (max-width: 1024px) 11vw, 9vw"
-                    className="w-full h-auto rounded border-2 border-crt-border group-hover:border-digimon-green transition-colors"
+                    className="w-full h-auto rounded border border-white/10 group-hover:border-cyan-400/40 transition-colors"
                   />
                 ) : (
-                  <div className="w-full aspect-[63/88] bg-crt-dark border-2 border-crt-border flex items-center justify-center">
-                    <Layers className="w-8 h-8 text-pixel-gray" />
+                  <div className="w-full aspect-[63/88] bg-zinc-900 border border-white/10 flex items-center justify-center">
+                    <Layers className="w-8 h-8 text-zinc-400" />
                   </div>
                 )}
-                <span className="absolute top-0.5 right-0.5 font-pixel text-[10px] bg-crt-dark text-digimon-yellow border-2 border-digimon-yellow px-1">
+                <span className="absolute top-0.5 right-0.5 text-[10px] bg-zinc-900 text-cyan-400 border border-cyan-400/40 px-1">
                   ×{card.quantity}
                 </span>
               </div>
               <p
-                className="font-pixel text-[9px] text-digimon-green mt-1 truncate"
+                className="text-[9px] text-cyan-400 mt-1 truncate"
                 title={card.name}
               >
                 {card.name}
               </p>
-              <p className="font-mono-pixel text-[9px] text-pixel-gray truncate">
+              <p className="font-sans text-[9px] text-zinc-400 truncate">
                 {metaLine(card)}
               </p>
             </div>
@@ -152,7 +152,7 @@ export default function DeckGallery({ cards }: { cards: DeckCard[] }) {
             style={{ left: position.left, top: position.top, width: PREVIEW_WIDTH }}
             aria-hidden="true"
           >
-            <div className="border-4 border-digimon-yellow bg-crt-dark shadow-[0_0_30px_rgba(0,0,0,0.85)]">
+            <div className="border border-cyan-400/40 bg-zinc-900">
               {preview.card.imageUrl && (
                 <Image
                   src={preview.card.imageUrl}
@@ -164,15 +164,15 @@ export default function DeckGallery({ cards }: { cards: DeckCard[] }) {
                   className="block w-[260px] h-auto"
                 />
               )}
-              <div className="p-2 space-y-1 border-t-2 border-crt-border">
-                <p className="font-pixel text-[10px] text-digimon-green truncate">
+              <div className="p-2 space-y-1 border-t border-white/10">
+                <p className="text-[10px] text-cyan-400 truncate">
                   {preview.card.name} ×{preview.card.quantity}
                 </p>
-                <p className="font-mono-pixel text-[10px] text-pixel-gray truncate">
+                <p className="font-sans text-[10px] text-zinc-400 truncate">
                   {metaLine(preview.card)}
                 </p>
                 {(preview.card.effect || preview.card.sourceEffect) && (
-                  <p className="font-mono-pixel text-[11px] text-pixel-white max-h-24 overflow-y-auto whitespace-pre-wrap leading-snug">
+                  <p className="font-sans text-[11px] text-zinc-100 max-h-24 overflow-y-auto whitespace-pre-wrap leading-snug">
                     {preview.card.effect}
                     {preview.card.effect && preview.card.sourceEffect ? "\n" : ""}
                     {preview.card.sourceEffect}

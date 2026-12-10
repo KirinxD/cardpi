@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import DeckBuilder from "@/components/deck-builder";
 import { normalizeDeckCards } from "@/lib/deck-schema";
+import { ViewTransition } from "react";
 
 export default async function EditDeckPage({
   params,
@@ -28,22 +29,24 @@ export default async function EditDeckPage({
   }
 
   return (
-    <div className="space-y-6">
-      <Link
-        href={`/decks/${deck.id}`}
-        className="inline-block font-pixel text-xs text-pixel-gray hover:text-digimon-green transition-colors"
-      >
-        ← VOLVER AL MAZO
-      </Link>
-      <DeckBuilder
-        deck={{
-          id: deck.id,
-          name: deck.name,
-          description: deck.description ?? "",
-          // Limpia datos antiguos (sideboard, duplicados...).
-          cards: normalizeDeckCards(deck.cards),
-        }}
-      />
-    </div>
+    <ViewTransition>
+      <div className="space-y-6">
+        <Link
+          href={`/decks/${deck.id}`}
+          className="inline-block text-xs text-zinc-400 hover:text-white transition-colors"
+        >
+          ← VOLVER AL MAZO
+        </Link>
+        <DeckBuilder
+          deck={{
+            id: deck.id,
+            name: deck.name,
+            description: deck.description ?? "",
+            // Limpia datos antiguos (sideboard, duplicados...).
+            cards: normalizeDeckCards(deck.cards),
+          }}
+        />
+      </div>
+    </ViewTransition>
   );
 }

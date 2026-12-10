@@ -54,12 +54,12 @@ export default function AdminCreateUserForm() {
   return (
     <div className="space-y-3">
       {success && (
-        <p className="font-mono-pixel text-xs text-digimon-green" role="status">
+        <p className="font-sans text-xs text-cyan-400" role="status">
           {success}
         </p>
       )}
       {error && (
-        <p className="font-mono-pixel text-xs text-digimon-orange" role="alert">
+        <p className="font-sans text-xs text-rose-400" role="alert">
           {error}
         </p>
       )}
@@ -70,7 +70,7 @@ export default function AdminCreateUserForm() {
             setOpen(true);
             setSuccess(null);
           }}
-          className="pixel-button text-xs"
+          className="btn text-xs"
           data-testid="admin-new-user"
         >
           + NUEVO USUARIO
@@ -78,12 +78,12 @@ export default function AdminCreateUserForm() {
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="pixel-card space-y-4"
-          style={{ borderColor: "#008f3a" }}
+          className="card space-y-4"
+
           data-testid="admin-new-user-form"
         >
           <div className="flex items-center justify-between">
-            <h2 className="font-pixel text-sm text-digimon-yellow">
+            <h2 className="text-sm text-white">
               DAR DE ALTA USUARIO
             </h2>
             <button
@@ -92,7 +92,7 @@ export default function AdminCreateUserForm() {
                 setOpen(false);
                 setError(null);
               }}
-              className="font-pixel text-xs text-pixel-gray hover:text-digimon-orange transition-colors"
+              className="text-xs text-zinc-400 hover:text-white transition-colors"
             >
               ✕ CERRAR
             </button>
@@ -102,7 +102,7 @@ export default function AdminCreateUserForm() {
             <div>
               <label
                 htmlFor="new-user-name"
-                className="font-pixel text-xs text-digimon-green block mb-2"
+                className="text-xs text-cyan-400 block mb-2"
               >
                 NOMBRE
               </label>
@@ -111,7 +111,7 @@ export default function AdminCreateUserForm() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="pixel-input"
+                className="input"
                 placeholder="Nombre del jugador"
                 required
                 minLength={2}
@@ -123,7 +123,7 @@ export default function AdminCreateUserForm() {
             <div>
               <label
                 htmlFor="new-user-email"
-                className="font-pixel text-xs text-digimon-green block mb-2"
+                className="text-xs text-cyan-400 block mb-2"
               >
                 EMAIL
               </label>
@@ -132,7 +132,7 @@ export default function AdminCreateUserForm() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="pixel-input"
+                className="input"
                 placeholder="tu@email.com"
                 required
                 disabled={busy}
@@ -142,7 +142,7 @@ export default function AdminCreateUserForm() {
             <div>
               <label
                 htmlFor="new-user-password"
-                className="font-pixel text-xs text-digimon-green block mb-2"
+                className="text-xs text-cyan-400 block mb-2"
               >
                 CONTRASEÑA
               </label>
@@ -151,7 +151,7 @@ export default function AdminCreateUserForm() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="pixel-input"
+                className="input"
                 placeholder="••••••••"
                 required
                 minLength={6}
@@ -163,7 +163,7 @@ export default function AdminCreateUserForm() {
             <div>
               <label
                 htmlFor="new-user-role"
-                className="font-pixel text-xs text-digimon-green block mb-2"
+                className="text-xs text-cyan-400 block mb-2"
               >
                 ROL
               </label>
@@ -171,7 +171,7 @@ export default function AdminCreateUserForm() {
                 id="new-user-role"
                 value={role}
                 onChange={(e) => setRole(e.target.value as "USER" | "ADMIN")}
-                className="pixel-input"
+                className="input"
                 disabled={busy}
               >
                 <option value="USER">USER</option>
@@ -182,7 +182,7 @@ export default function AdminCreateUserForm() {
 
           <button
             type="submit"
-            className="pixel-button text-xs"
+            className="btn text-xs"
             disabled={busy}
           >
             {busy ? "CREANDO..." : "CREAR USUARIO"}

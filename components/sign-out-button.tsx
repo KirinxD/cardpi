@@ -4,7 +4,7 @@ import { signOut } from "next-auth/react";
 
 /** Botón de cierre de sesión (necesita Client Component para usar signOut). */
 export default function SignOutButton({
-  className = "pixel-button-secondary text-xs",
+  className = "btn-secondary text-xs",
 }: {
   className?: string;
 }) {

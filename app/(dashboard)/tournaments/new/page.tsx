@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { isAdmin } from "@/lib/roles";
 import { redirect } from "next/navigation";
 import NewTournamentForm from "@/components/new-tournament-form";
+import { ViewTransition } from "react";
 
 /** Crear torneos es exclusivo de administradores (la API también lo comprueba). */
 export default async function NewTournamentPage() {
@@ -13,5 +14,9 @@ export default async function NewTournamentPage() {
     redirect("/");
   }
 
-  return <NewTournamentForm />;
+  return (
+    <ViewTransition>
+      <NewTournamentForm />
+    </ViewTransition>
+  );
 }

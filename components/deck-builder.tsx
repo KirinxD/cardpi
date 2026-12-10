@@ -264,8 +264,7 @@ export default function DeckBuilder({
     return (
       <div
         key={card.cardId}
-        className="pixel-card flex items-center gap-3 p-3 group"
-        style={{ borderColor: "#004411" }}
+        className="card flex items-center gap-3 p-3 group"
       >
         {card.imageUrl && (
           <Image
@@ -276,14 +275,14 @@ export default function DeckBuilder({
             sizes={compact ? "40px" : "48px"}
             className={`${
               compact ? "w-10" : "w-12"
-            } h-auto rounded border-2 border-crt-border flex-shrink-0`}
+            } h-auto rounded border border-white/10 flex-shrink-0`}
           />
         )}
         <div className="flex-1 min-w-0">
-          <p className="font-pixel text-xs text-digimon-green truncate">
+          <p className="text-xs text-cyan-400 truncate">
             {card.name}
           </p>
-          <p className="font-mono-pixel text-xs text-pixel-gray">
+          <p className="font-sans text-xs text-zinc-400">
             {card.setCode}
             {card.color ? ` • ${card.color}` : ""}
           </p>
@@ -292,16 +291,16 @@ export default function DeckBuilder({
           <button
             type="button"
             onClick={() => updateQuantity(globalIdx, -1)}
-            className="w-8 h-8 pixel-button-secondary text-xs flex items-center justify-center"
+            className="w-8 h-8 btn-secondary text-xs flex items-center justify-center"
             aria-label={`Quitar una copia de ${card.name}`}
           >
             −
           </button>
           <span
-            className={`font-pixel text-lg w-8 text-center ${
+            className={`text-lg w-8 text-center ${
               card.quantity >= MAX_COPIES_PER_CARD
-                ? "text-digimon-orange"
-                : "text-digimon-yellow"
+                ? "text-cyan-400"
+                : "text-cyan-400"
             }`}
           >
             {card.quantity}
@@ -309,7 +308,7 @@ export default function DeckBuilder({
           <button
             type="button"
             onClick={() => updateQuantity(globalIdx, 1)}
-            className="w-8 h-8 pixel-button text-xs flex items-center justify-center"
+            className="w-8 h-8 btn text-xs flex items-center justify-center"
             aria-label={`Añadir una copia de ${card.name}`}
           >
             +
@@ -317,7 +316,7 @@ export default function DeckBuilder({
           <button
             type="button"
             onClick={() => updateQuantity(globalIdx, -card.quantity)}
-            className="w-8 h-8 pixel-button-secondary text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+            className="w-8 h-8 btn-secondary text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
             title="Eliminar del mazo"
             aria-label={`Eliminar ${card.name} del mazo`}
           >
@@ -331,10 +330,10 @@ export default function DeckBuilder({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-pixel text-3xl text-digimon-green">
+        <h1 className="text-3xl text-white">
           {deck ? "EDITAR MAZO" : "NUEVO MAZO"}
         </h1>
-        <p className="font-mono-pixel text-pixel-gray mt-1">
+        <p className="font-sans text-zinc-400 mt-1">
           {deck
             ? "Busca cartas para añadirlas o ajusta las cantidades"
             : "50 cartas de mazo + hasta 5 de nivel 2 (Digi-Egg)"}
@@ -345,47 +344,46 @@ export default function DeckBuilder({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <div
-              className="pixel-card space-y-4"
-              style={{ borderColor: "#008f3a" }}
+              className="card space-y-4"
             >
-              <h2 className="font-pixel text-lg text-digimon-green border-b-2 border-crt-border pb-2">
+              <h2 className="text-lg text-white border-b border-white/10 pb-2">
                 INFORMACIÓN DEL MAZO
               </h2>
               <div className="space-y-4">
                 <div>
-                  <label className="font-pixel text-xs text-digimon-green block mb-2">
+                  <label className="text-xs text-zinc-400 block mb-2">
                     NOMBRE DEL MAZO
                   </label>
                   <input
                     {...register("name")}
-                    className="pixel-input"
+                    className="input"
                     placeholder="Ej: Imperialdramon Control"
                   />
                   {errors.name && (
-                    <p className="font-mono-pixel text-xs text-digimon-orange mt-1">
+                    <p className="font-sans text-xs text-rose-400 mt-1">
                       {errors.name.message}
                     </p>
                   )}
                 </div>
                 <div>
-                  <label className="font-pixel text-xs text-digimon-green block mb-2">
+                  <label className="text-xs text-zinc-400 block mb-2">
                     DESCRIPCIÓN (OPCIONAL)
                   </label>
                   <textarea
                     {...register("description")}
-                    className="pixel-input min-h-[100px] resize-y font-mono-pixel"
+                    className="input min-h-[100px] resize-y font-sans"
                     placeholder="Estrategia, tech choices, matchups..."
                   />
                 </div>
                 {!deck && users && (
                   <div>
-                    <label className="font-pixel text-xs text-digimon-green block mb-2">
+                    <label className="text-xs text-zinc-400 block mb-2">
                       USUARIO DESTINO (ADMIN)
                     </label>
                     <select
                       value={targetUserId}
                       onChange={(e) => setTargetUserId(e.target.value)}
-                      className="pixel-input"
+                      className="input"
                     >
                       <option value="">Yo mismo</option>
                       {users.map((u) => (
@@ -399,12 +397,12 @@ export default function DeckBuilder({
               </div>
             </div>
 
-            <div className="pixel-card" style={{ borderColor: "#008f3a" }}>
+            <div className="card">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="font-pixel text-lg text-digimon-green">
+                <h2 className="text-lg text-white">
                   BUSCAR CARTAS
                 </h2>
-                <div className="flex items-center gap-2 text-xs font-mono-pixel text-pixel-gray">
+                <div className="flex items-center gap-2 text-xs font-sans text-zinc-400">
                   <Search className="w-4 h-4" />
                   <span>
                     {isSearching
@@ -417,22 +415,22 @@ export default function DeckBuilder({
                 type="text"
                 value={searchQuery}
                 onChange={handleSearchChange}
-                className="pixel-input mb-2"
+                className="input mb-2"
                 placeholder="Buscar por nombre o nº (ej: Imperialdramon, BT1-084)"
                 autoComplete="off"
               />
-              <p className="font-mono-pixel text-xs text-pixel-gray mb-2">
-                Pulsa <span className="text-digimon-green">+</span> para añadir al
+              <p className="font-sans text-xs text-zinc-400 mb-2">
+                Pulsa <span className="text-cyan-400">+</span> para añadir al
                 mazo · toca la carta para ver sus detalles. Las de nivel 2 van a
                 los Digi-Egg (máx. {MAX_LEVEL2_CARDS}).
               </p>
               {flash && (
                 <p
                   role="status"
-                  className={`font-mono-pixel text-xs mb-2 ${
+                  className={`font-sans text-xs mb-2 ${
                     flash.tone === "ok"
-                      ? "text-digimon-green"
-                      : "text-digimon-orange"
+                      ? "text-cyan-400"
+                      : "text-cyan-400"
                   }`}
                 >
                   {flash.tone === "ok" ? "✓ " : "⚠ "}
@@ -443,15 +441,14 @@ export default function DeckBuilder({
                 {searchResults.length === 0 &&
                   !isSearching &&
                   searchQuery.length >= 2 && (
-                    <p className="font-mono-pixel text-pixel-gray text-center py-8">
+                    <p className="font-sans text-zinc-400 text-center py-8">
                       No se encontraron cartas
                     </p>
                   )}
                 {searchResults.map((card) => (
                   <div
                     key={card.id}
-                    className="w-full pixel-card flex items-center gap-3 p-3 group hover:border-digimon-green transition-colors"
-                    style={{ borderColor: "#004411" }}
+                    className="w-full card flex items-center gap-3 p-3 group hover:border-cyan-400/40 transition-colors"
                   >
                     <button
                       type="button"
@@ -469,14 +466,14 @@ export default function DeckBuilder({
                           width={63}
                           height={88}
                           sizes="64px"
-                          className="w-16 h-auto rounded border-2 border-crt-border flex-shrink-0"
+                          className="w-16 h-auto rounded border border-white/10 flex-shrink-0"
                         />
                       )}
                       <div className="flex-1 min-w-0">
-                        <p className="font-pixel text-xs text-digimon-green truncate">
+                        <p className="text-xs text-cyan-400 truncate">
                           {card.name}
                         </p>
-                        <p className="font-mono-pixel text-xs text-pixel-gray">
+                        <p className="font-sans text-xs text-zinc-400">
                           {card.id} • {card.color} • {card.type} • Cost:{" "}
                           {card.play_cost} • DP: {card.dp}
                           {card.level != null && ` • Lv ${card.level}`}
@@ -486,7 +483,7 @@ export default function DeckBuilder({
                     <button
                       type="button"
                       onClick={() => addCardToDeck(card)}
-                      className="w-9 h-9 pixel-button text-sm flex items-center justify-center flex-shrink-0"
+                      className="w-9 h-9 btn text-sm flex items-center justify-center flex-shrink-0"
                       title="Añadir al mazo"
                       aria-label={`Añadir ${card.name} al mazo`}
                     >
@@ -499,16 +496,16 @@ export default function DeckBuilder({
           </div>
 
           <div className="space-y-6">
-            <div className="pixel-card" style={{ borderColor: "#008f3a" }}>
+            <div className="card">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="font-pixel text-sm text-digimon-green">
+                <h2 className="text-sm text-white">
                   NIVEL 2 (DIGI-EGG)
                 </h2>
                 <span
-                  className={`font-pixel text-sm bg-crt-dark px-3 py-1 border-2 ${
+                  className={`text-sm bg-zinc-900 px-3 py-1 border ${
                     level2Ok
-                      ? "text-digimon-yellow border-digimon-yellow"
-                      : "text-digimon-orange border-digimon-orange"
+                      ? "text-cyan-400 border-cyan-400/40"
+                      : "text-cyan-400 border-cyan-400/40"
                   }`}
                 >
                   {level2Count}/{MAX_LEVEL2_CARDS}
@@ -516,7 +513,7 @@ export default function DeckBuilder({
               </div>
               <div className="max-h-[220px] overflow-y-auto space-y-2">
                 {level2Cards.length === 0 ? (
-                  <p className="font-mono-pixel text-pixel-gray text-center py-4 text-sm">
+                  <p className="font-sans text-zinc-400 text-center py-4 text-sm">
                     Huevos (nivel 2), máx. {MAX_LEVEL2_CARDS}
                   </p>
                 ) : (
@@ -526,18 +523,17 @@ export default function DeckBuilder({
             </div>
 
             <div
-              className="pixel-card sticky top-24"
-              style={{ borderColor: "#cc5400" }}
+              className="card sticky top-24"
             >
               <div className="flex items-center justify-between mb-4">
-                <h2 className="font-pixel text-lg text-digimon-orange">
+                <h2 className="text-lg text-white">
                   MAZO PRINCIPAL
                 </h2>
                 <span
-                  className={`font-pixel text-sm bg-crt-dark px-3 py-1 border-2 ${
+                  className={`text-sm bg-zinc-900 px-3 py-1 border ${
                     mainComplete
-                      ? "text-digimon-yellow border-digimon-yellow"
-                      : "text-digimon-orange border-digimon-orange"
+                      ? "text-cyan-400 border-cyan-400/40"
+                      : "text-cyan-400 border-cyan-400/40"
                   }`}
                 >
                   {mainCount}/{MAIN_DECK_SIZE}
@@ -545,7 +541,7 @@ export default function DeckBuilder({
               </div>
               <div className="max-h-[500px] overflow-y-auto space-y-2">
                 {mainCards.length === 0 ? (
-                  <p className="font-mono-pixel text-pixel-gray text-center py-8 text-sm">
+                  <p className="font-sans text-zinc-400 text-center py-8 text-sm">
                     Añade cartas desde la búsqueda
                   </p>
                 ) : (
@@ -556,32 +552,32 @@ export default function DeckBuilder({
           </div>
         </div>
 
-        <div className="space-y-3 pt-4 border-t-2 border-crt-border">
+        <div className="space-y-3 pt-4 border-t border-white/10">
           {!level2Ok && (
-            <p className="font-mono-pixel text-xs text-digimon-orange">
+            <p className="font-sans text-xs text-cyan-400">
               ⚠ Nivel 2: máximo {MAX_LEVEL2_CARDS} cartas (tienes {level2Count})
             </p>
           )}
           {!mainOk && (
-            <p className="font-mono-pixel text-xs text-digimon-orange">
+            <p className="font-sans text-xs text-cyan-400">
               ⚠ El mazo principal no puede superar las {MAIN_DECK_SIZE} cartas
               (tienes {mainCount}/{MAIN_DECK_SIZE})
             </p>
           )}
           {mainOk && !mainComplete && (
-            <p className="font-mono-pixel text-xs text-digimon-yellow">
+            <p className="font-sans text-xs text-cyan-400">
               ⚠ Borrador: faltan {MAIN_DECK_SIZE - mainCount} cartas (
               {mainCount}/{MAIN_DECK_SIZE}) — puedes guardar y completar el mazo
               después
             </p>
           )}
           {level2Ok && mainComplete && (
-            <p className="font-mono-pixel text-xs text-digimon-green">
+            <p className="font-sans text-xs text-cyan-400">
               ✓ Mazo completo: {mainCount} cartas + {level2Count} de nivel 2
             </p>
           )}
           {errors.cards && (
-            <p className="font-mono-pixel text-xs text-digimon-orange">
+            <p className="font-sans text-xs text-rose-400">
               {Array.isArray(errors.cards)
                 ? "Revisa las cantidades de las cartas (máximo 4 copias)"
                 : errors.cards.message}
@@ -590,7 +586,7 @@ export default function DeckBuilder({
           <div className="flex gap-4">
             <button
               type="submit"
-              className="pixel-button flex-1 py-4 text-base"
+              className="btn flex-1 py-4 text-base"
               disabled={!canSave}
             >
               {isSubmitting
@@ -602,7 +598,7 @@ export default function DeckBuilder({
             <button
               type="button"
               onClick={exportDeck}
-              className="pixel-button-secondary flex-1 py-4 text-base"
+              className="btn-secondary flex-1 py-4 text-base"
               disabled={cards.length === 0}
             >
               EXPORTAR JSON
@@ -614,16 +610,15 @@ export default function DeckBuilder({
       {showCardModal && selectedCard && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
           <div
-            className="pixel-card w-full max-w-sm max-h-[80vh] overflow-y-auto"
-            style={{ borderColor: "#ff6b00" }}
+            className="card w-full max-w-sm max-h-[80vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-pixel text-lg text-digimon-orange">
+              <h3 className="text-lg text-white">
                 DETALLE DE CARTA
               </h3>
               <button
                 onClick={() => setShowCardModal(false)}
-                className="w-8 h-8 pixel-button-secondary text-xs flex items-center justify-center"
+                className="w-8 h-8 btn-secondary text-xs flex items-center justify-center"
               >
                 ✕
               </button>
@@ -637,47 +632,47 @@ export default function DeckBuilder({
                 sizes="(max-width: 768px) 100vw, 384px"
                 priority
                 quality={90}
-                className="w-full h-auto rounded border-4 border-crt-border mb-4"
+                className="w-full h-auto rounded border border-white/10 mb-4"
               />
             )}
-            <div className="space-y-2 text-sm font-mono-pixel">
+            <div className="space-y-2 text-sm font-sans">
               <p>
-                <span className="text-digimon-green">Nombre:</span>{" "}
+                <span className="text-cyan-400">Nombre:</span>{" "}
                 {selectedCard.name}
               </p>
               <p>
-                <span className="text-digimon-green">Set:</span>{" "}
+                <span className="text-cyan-400">Set:</span>{" "}
                 {(selectedCard.set_name ?? []).join(" • ")} ({selectedCard.id})
               </p>
               <p>
-                <span className="text-digimon-green">Color:</span>{" "}
+                <span className="text-cyan-400">Color:</span>{" "}
                 {selectedCard.color}
               </p>
               <p>
-                <span className="text-digimon-green">Tipo:</span>{" "}
+                <span className="text-cyan-400">Tipo:</span>{" "}
                 {selectedCard.type}
               </p>
               <p>
-                <span className="text-digimon-green">Nivel:</span>{" "}
+                <span className="text-cyan-400">Nivel:</span>{" "}
                 {selectedCard.level ?? "—"}
               </p>
               <p>
-                <span className="text-digimon-green">Coste:</span>{" "}
+                <span className="text-cyan-400">Coste:</span>{" "}
                 {selectedCard.play_cost ?? "—"}
               </p>
               <p>
-                <span className="text-digimon-green">DP:</span>{" "}
+                <span className="text-cyan-400">DP:</span>{" "}
                 {selectedCard.dp ?? "—"}
               </p>
               {selectedCard.main_effect && (
                 <p className="mt-2">
-                  <span className="text-digimon-green">Efecto:</span>{" "}
+                  <span className="text-cyan-400">Efecto:</span>{" "}
                   {selectedCard.main_effect}
                 </p>
               )}
               {selectedCard.source_effect && (
                 <p>
-                  <span className="text-digimon-green">Efecto Origen:</span>{" "}
+                  <span className="text-cyan-400">Efecto Origen:</span>{" "}
                   {selectedCard.source_effect}
                 </p>
               )}
@@ -685,7 +680,7 @@ export default function DeckBuilder({
             <div className="mt-6">
               <button
                 onClick={() => addCardToDeck(selectedCard)}
-                className="pixel-button w-full"
+                className="btn w-full"
               >
                 + {selectedCard.level === 2 ? "AÑADIR A NIVEL 2" : "AÑADIR AL MAZO"}
               </button>

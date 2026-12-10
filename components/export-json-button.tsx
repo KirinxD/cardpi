@@ -8,7 +8,7 @@ export default function ExportJsonButton({
   data,
   filename,
   label = "EXPORTAR JSON",
-  className = "pixel-button",
+  className = "btn",
 }: {
   data: unknown;
   filename: string;

@@ -45,8 +45,7 @@ export default function DeletePostButton({ postId }: { postId: string }) {
     <button
       onClick={handleDelete}
       disabled={busy}
-      className="pixel-button-secondary text-xs"
-      style={{ borderColor: "#ff0000" }}
+      className="btn-danger text-xs"
     >
       {busy ? "ELIMINANDO..." : "ELIMINAR"}
     </button>

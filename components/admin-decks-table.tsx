@@ -47,8 +47,8 @@ export default function AdminDecksTable({ decks }: { decks: AdminDeck[] }) {
 
   if (decks.length === 0) {
     return (
-      <div className="pixel-card text-center py-12" style={{ borderColor: "#008f3a" }}>
-        <p className="font-mono-pixel text-pixel-gray">Todavía no hay mazos</p>
+      <div className="card text-center py-12">
+        <p className="font-sans text-zinc-400">Todavía no hay mazos</p>
       </div>
     );
   }
@@ -56,51 +56,51 @@ export default function AdminDecksTable({ decks }: { decks: AdminDeck[] }) {
   return (
     <div className="space-y-3">
       {error && (
-        <p className="font-mono-pixel text-xs text-digimon-orange" role="alert">
+        <p className="font-sans text-xs text-rose-400" role="alert">
           {error}
         </p>
       )}
 
-      <div className="pixel-card overflow-x-auto" style={{ borderColor: "#008f3a" }}>
+      <div className="card overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="border-b-2 border-crt-border">
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left">MAZO</th>
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left">JUGADOR</th>
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left">TORNEO</th>
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left w-32">ACTUALIZADO</th>
-              <th className="font-pixel text-xs text-digimon-yellow pb-2 text-left w-56">ACCIONES</th>
+            <tr className="border-b border-white/10">
+              <th className="text-xs text-zinc-400 pb-2 text-left">MAZO</th>
+              <th className="text-xs text-zinc-400 pb-2 text-left">JUGADOR</th>
+              <th className="text-xs text-zinc-400 pb-2 text-left">TORNEO</th>
+              <th className="text-xs text-zinc-400 pb-2 text-left w-32">ACTUALIZADO</th>
+              <th className="text-xs text-zinc-400 pb-2 text-left w-56">ACCIONES</th>
             </tr>
           </thead>
           <tbody>
             {decks.map((deck) => (
-              <tr key={deck.id} className="border-b border-crt-border/50">
-                <td className="font-mono-pixel text-sm text-pixel-white py-2">
+              <tr key={deck.id} className="border-b border-white/10">
+                <td className="font-sans text-sm text-zinc-100 py-2">
                   <Link
                     href={`/decks/${deck.id}`}
-                    className="text-digimon-green hover:underline"
+                    className="text-cyan-400 hover:underline"
                   >
                     {deck.name}
                   </Link>
                 </td>
-                <td className="font-mono-pixel text-xs text-pixel-gray py-2">
+                <td className="font-sans text-xs text-zinc-400 py-2">
                   {deck.ownerName}
                 </td>
-                <td className="font-mono-pixel text-xs text-pixel-gray py-2">
+                <td className="font-sans text-xs text-zinc-400 py-2">
                   {deck.tournamentName ?? "—"}
                 </td>
-                <td className="font-mono-pixel text-xs text-pixel-gray py-2">
+                <td className="font-sans text-xs text-zinc-400 py-2">
                   {format(new Date(deck.updatedAt), "dd MMM yyyy", { locale: es })}
                 </td>
                 <td className="py-2">
                   <div className="flex items-center gap-2">
-                    <Link href={`/decks/${deck.id}/edit`} className="pixel-button text-xs">
+                    <Link href={`/decks/${deck.id}/edit`} className="btn text-xs">
                       EDITAR
                     </Link>
                     <button
                       onClick={() => removeDeck(deck)}
                       disabled={busyId === deck.id}
-                      className="pixel-button-secondary text-xs"
+                      className="btn-secondary text-xs"
                     >
                       {busyId === deck.id ? "..." : "BORRAR"}
                     </button>

@@ -62,48 +62,48 @@ export default function NewTournamentForm() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="font-pixel text-3xl text-digimon-orange">NUEVO TORNEO</h1>
-        <p className="font-mono-pixel text-pixel-gray mt-1">Registra un nuevo torneo mensual</p>
+        <h1 className="text-3xl text-white">NUEVO TORNEO</h1>
+        <p className="font-sans text-zinc-400 mt-1">Registra un nuevo torneo mensual</p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="pixel-card space-y-6" style={{ borderColor: "#cc5400" }}>
+      <form onSubmit={handleSubmit(onSubmit)} className="card space-y-6">
         <div>
-          <label className="font-pixel text-xs text-digimon-orange block mb-2">NOMBRE DEL TORNEO</label>
+          <label className="text-xs text-zinc-400 block mb-2">NOMBRE DEL TORNEO</label>
           <input
             {...register("name")}
-            className="pixel-input"
+            className="input"
             placeholder="Ej: Torneo Mayo 2026 - Local Game Store"
           />
           {errors.name && (
-            <p className="font-mono-pixel text-xs text-digimon-orange mt-1">{errors.name.message}</p>
+            <p className="font-sans text-xs text-rose-400 mt-1">{errors.name.message}</p>
           )}
         </div>
 
         <div>
-          <label className="font-pixel text-xs text-digimon-orange block mb-2">FECHA</label>
+          <label className="text-xs text-zinc-400 block mb-2">FECHA</label>
           <input
             {...register("date")}
             type="date"
-            className="pixel-input"
+            className="input"
           />
           {errors.date && (
-            <p className="font-mono-pixel text-xs text-digimon-orange mt-1">{errors.date.message}</p>
+            <p className="font-sans text-xs text-rose-400 mt-1">{errors.date.message}</p>
           )}
         </div>
 
         <div>
-          <label className="font-pixel text-xs text-digimon-orange block mb-2">TEMPORADA</label>
+          <label className="text-xs text-zinc-400 block mb-2">TEMPORADA</label>
           <input
             {...register("season")}
-            className="pixel-input"
+            className="input"
             placeholder="Ej: 2026 Season, 2026-2027, etc."
           />
           {errors.season && (
-            <p className="font-mono-pixel text-xs text-digimon-orange mt-1">{errors.season.message}</p>
+            <p className="font-sans text-xs text-rose-400 mt-1">{errors.season.message}</p>
           )}
         </div>
 
-        <button type="submit" className="pixel-button-secondary w-full py-4 text-base" disabled={isSubmitting}>
+        <button type="submit" className="btn-secondary w-full py-4 text-base" disabled={isSubmitting}>
           {isSubmitting ? "CREANDO..." : "CREAR TORNEO"}
         </button>
       </form>
